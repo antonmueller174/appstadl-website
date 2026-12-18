@@ -3,89 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>appstadl – Datenschutzerklärung</title>
+  <title>Datenschutzerklärung – appstadl</title>
   <meta name="description" content="Datenschutzerklärung von appstadl.">
   <!-- ENTWURF: noindex vor dem Livegang entfernen (siehe README) -->
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#102631">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-  <div class="draft-banner">Entwurf – <mark class="annahme">gelb markierte Stellen</mark> sind Annahmen oder Platzhalter und werden vor dem Livegang ersetzt.</div>
+  <div class="draft-banner">Entwurf – <mark class="annahme">gelb markierte Stellen</mark> sind Platzhalter und werden vor dem Livegang ersetzt.</div>
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
-  <path d="M8 28 32 8l24 20v28H8z" fill="#1f5f4a"/>
-  <path d="M8 28 32 8l24 20" fill="none" stroke="#b8742a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="20" y="32" width="10" height="10" rx="2.5" fill="#fbfaf7"/>
-  <rect x="34" y="32" width="10" height="10" rx="2.5" fill="#fbfaf7"/>
-  <rect x="20" y="44" width="10" height="10" rx="2.5" fill="#fbfaf7"/>
-  <rect x="34" y="44" width="10" height="10" rx="2.5" fill="#e0a35e"/>
-</svg>
-<span>appstadl</span></a>
+      <a class="brand" href="index.html" aria-label="appstadl – Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#cdf56b"/><path d="M11 29V18.5L20 11l9 7.5V29h-6v-6.5h-6V29z" fill="#102631"/></svg><span>appstadl<span class="dot">.</span></span></a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menü öffnen">
       <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span></span></label>
       <nav class="nav" aria-label="Hauptnavigation">
         <ul>
-        <li><a href="index.html">Start</a></li>
-        <li><a href="leistungen.html">Leistungen</a></li>
-        <li><a href="ueber-mich.html">Über mich</a></li>
-        <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="leistungen.html">Lösungen</a></li>
+          <li><a href="beispiele.html">Beispiele</a></li>
+          <li><a href="ueber-mich.html">Über mich</a></li>
+          <li><a class="btn btn-dark" href="kontakt.html">Projekt anfragen <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="inhalt">
-    <section class="page-head">
-      <div class="container">
-        <h1>Datenschutzerklärung</h1>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="page-head"><div class="container"><span class="eyebrow">Rechtliches</span><h1>Datenschutzerklärung</h1></div></section>
+    <section class="section bg-white" style="padding-top:40px">
       <div class="container prose">
         <div class="notice"><strong>Platzhalter.</strong> Diese Seite ist noch nicht vollständig und keine Rechtsberatung. Die endgültige Fassung bitte mit einem seriösen Generator (z.&nbsp;B. eRecht24, Datenschutz-Generator.de) erstellen oder anwaltlich prüfen lassen.</div>
-
         <h2>Was diese Website technisch tut</h2>
-        <p>Damit die Datenschutzerklärung zur Seite passt, hier der tatsächliche Stand der Technik:</p>
         <ul>
           <li>Keine Cookies, kein Tracking, keine Analyse-Tools, keine Werbung.</li>
-          <li>Keine Schriftarten, Skripte oder Bilder von fremden Servern; alle Dateien kommen vom selben Server.</li>
-          <li>Kein Kontaktformular; Kontakt nur per E-Mail oder Telefon.</li>
+          <li>Schriften, Skripte und Grafiken kommen vom selben Server, nichts wird von fremden Servern nachgeladen.</li>
+          <li>Ein kleines eigenes Skript steuert nur die Reiter der Beispiel-Darstellung und Einblendungen. Es speichert nichts.</li>
+          <li>Kein Kontaktformular; Kontakt per E-Mail oder Telefon.</li>
           <li>Hosting über <strong>GitHub Pages</strong> (GitHub, Inc., USA, Tochter der Microsoft Corp.). Beim Aufruf verarbeitet GitHub technisch notwendige Daten, insbesondere die IP-Adresse, in Server-Protokollen.</li>
           <li>Domain und E-Mail-Postfach liegen bei <strong>STRATO GmbH</strong>, Berlin.</li>
         </ul>
-
         <h2>Checkliste Pflichtinhalte nach Art. 13 DSGVO (vor dem Livegang abhaken, dann diesen Abschnitt löschen)</h2>
         <ul class="checklist">
           <li>Name und Kontaktdaten des Verantwortlichen (wie im Impressum)</li>
-          <li>Hosting: GitHub Pages – Art der Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser), Zweck (Auslieferung und Sicherheit der Website), Rechtsgrundlage (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse), Speicherdauer laut GitHub</li>
-          <li>Übermittlung in die USA: Hinweis auf Drittlandübermittlung und die Grundlage dafür (EU-US Data Privacy Framework – aktuelle Zertifizierung von GitHub/Microsoft prüfen – bzw. Standardvertragsklauseln); Link auf die GitHub-Datenschutzerklärung</li>
-          <li>Kontakt per E-Mail/Telefon: welche Daten, Zweck (Bearbeitung der Anfrage), Rechtsgrundlage (Art. 6 Abs. 1 lit. b bzw. f DSGVO), Speicherdauer</li>
-          <li>E-Mail-Provider STRATO als Auftragsverarbeiter erwähnen; Auftragsverarbeitungsvertrag (AVV) im STRATO-Kundenlogin abschließen</li>
-          <li>Rechte der Betroffenen: Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch (Art. 15–21 DSGVO)</li>
-          <li>Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO), zuständige Landesbehörde nennen</li>
+          <li>Hosting: GitHub Pages – Art der Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser), Zweck, Rechtsgrundlage (Art. 6 Abs. 1 lit. f DSGVO), Speicherdauer laut GitHub</li>
+          <li>Übermittlung in die USA: Grundlage nennen (EU-US Data Privacy Framework – aktuelle Zertifizierung von GitHub/Microsoft prüfen – bzw. Standardvertragsklauseln); Link auf die GitHub-Datenschutzerklärung</li>
+          <li>Kontakt per E-Mail/Telefon: Daten, Zweck, Rechtsgrundlage (Art. 6 Abs. 1 lit. b bzw. f DSGVO), Speicherdauer</li>
+          <li>STRATO als Auftragsverarbeiter erwähnen; Auftragsverarbeitungsvertrag im STRATO-Kundenlogin abschließen</li>
+          <li>Rechte der Betroffenen (Art. 15–21 DSGVO) und Beschwerderecht bei der Aufsichtsbehörde (Art. 77 DSGVO; in Bayern das BayLDA)</li>
           <li>Hinweis, dass keine Cookies und kein Tracking eingesetzt werden (nur solange das stimmt)</li>
           <li>Stand/Datum der Erklärung</li>
-          <li>Bei jedem späteren Zusatz (Kontaktformular, Analyse-Tool, eingebettete Karten oder Videos) die Erklärung anpassen</li>
         </ul>
-
         <h2>Verantwortlicher</h2>
-        <p><mark class="annahme" title="Annahme – bitte prüfen">Vorname Nachname, Anschrift, E-Mail – wie im Impressum</mark></p>
+        <p>Anton Tumko, Eichstätter Straße 5, 85116 Egweil, <a href="mailto:info@appstadl.de">info@appstadl.de</a></p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer on-dark">
     <div class="container">
-      <p>© 2026 appstadl · <mark class="annahme" title="Annahme – bitte prüfen">Vorname Nachname</mark></p>
-      <ul>
-        <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a href="impressum.html">Impressum</a></li>
-        <li><a href="datenschutz.html">Datenschutz</a></li>
-      </ul>
+      <div class="cols">
+        <div>
+          <span class="brand"><span>appstadl<span class="dot">.</span></span></span>
+          <p>Individuelle Software.<br>Digitale Lösungen aus Bayern.</p>
+        </div>
+        <div>
+          <h4>Entdecken</h4>
+          <ul><li><a href="leistungen.html">Leistungen</a></li><li><a href="beispiele.html">Anwendungsbeispiele</a></li><li><a href="ueber-mich.html">Über mich</a></li></ul>
+        </div>
+        <div>
+          <h4>Informationen</h4>
+          <ul><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul>
+        </div>
+      </div>
+      <div class="bottom"><span>© 2026 appstadl</span><span>Entwickelt in Bayern.</span></div>
     </div>
   </footer>
 </body>

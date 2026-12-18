@@ -8,17 +8,22 @@ Gehostet über **GitHub Pages** (Branch `main`, Ordner `/`). Ein Umzug auf norma
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite |
-| `leistungen.html` | Leistungen, Zielgruppe, Preise |
-| `ueber-mich.html` | Person, Arbeitsweise, Referenzen |
+| `index.html` | Startseite mit Software-Vorschau, interaktiver Vorher/Nachher-Darstellung, Leistungen, Beispielen, Ablauf, Über mich |
+| `leistungen.html` | Vier Leistungsbereiche (Anker `#software`, `#automatisierung`, `#ki`, `#systeme`) |
+| `beispiele.html` | Anwendungsbeispiele (Anker `#auftraege`, `#material`, `#einsatz`) |
+| `ueber-mich.html` | Person und Arbeitsweise (ohne Foto, mit Monogramm) |
 | `kontakt.html` | Kontaktdaten (kein Formular) |
-| `impressum.html` | Impressum (Platzhalter mit Checkliste) |
-| `datenschutz.html` | Datenschutzerklärung (Platzhalter mit Checkliste) |
+| `impressum.html`, `datenschutz.html` | Rechtstexte (noch mit Checklisten, keine Rechtsberatung) |
 | `404.html` | Fehlerseite (nutzt absolute Pfade `/…`) |
-| `assets/css/style.css` | Gestaltung, inkl. Dunkelmodus |
-| `assets/img/logo.svg`, `favicon.svg` | Logo (Entwurf) |
+| `assets/css/style.css` | Gestaltung nach Corporate Design |
+| `assets/js/main.js` | Reiter der Vorher/Nachher-Darstellung und dezente Einblendungen; Seite funktioniert auch ohne |
+| `assets/fonts/` | Space Grotesk und Inter, selbst gehostet (SIL Open Font License) |
 | `CNAME` | Custom Domain für GitHub Pages |
 | `docs/DNS-Strato.md` | Anleitung DNS-Umstellung bei STRATO |
+
+## Corporate Design
+
+Nachtblau `#102631` · Petrol `#086B73` · Warmweiß `#F6F5EF` · Weiß · Limette `#CDF56B` (nur als Fläche mit dunkler Schrift oder als Schrift auf Nachtblau/Petrol). Überschriften Space Grotesk, Fließtext Inter. Inhaltsbreite 1.280 px.
 
 Kopf- und Fußzeile stehen in jeder HTML-Datei. Bei Änderungen an Navigation oder Footer alle Seiten anpassen.
 
