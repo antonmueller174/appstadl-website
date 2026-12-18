@@ -339,3 +339,21 @@ html:not(.js) .panel + .panel { margin-top: 12px; }
 .price-extra { margin-top: 32px; max-width: 760px; }
 .price-note { margin-top: 12px; color: var(--muted); font-size: 14px; }
 @media (max-width: 1024px) { .prices { grid-template-columns: 1fr; max-width: 560px; } }
+
+/* Beispiele: 5 Karten (3 oben, 2 breite unten) */
+.examples { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.example { grid-column: span 2; }
+.example:nth-child(n+4) { grid-column: span 3; }
+.shot.s4 { background: #e3ebe7; } .shot.s5 { background: #efeadf; }
+.shot.s5 .win { background: var(--navy); color: #fff; }
+.slots div { display: flex; align-items: center; gap: 4px; margin: 9px 0; }
+.slots small { font-size: 11px; color: var(--muted); width: 18px; flex: none; }
+.slots span { height: 12px; border-radius: 6px; background: var(--petrol); }
+.slots span.lime { background: var(--lime); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tiles span { height: 36px; border-radius: 6px; background: #24414d; position: relative; }
+.tiles span.on { background: #4b9596; }
+.tiles i { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #c3d1d6; }
+.tiles span.on i { background: var(--lime); }
+@media (max-width: 1024px) { .examples { grid-template-columns: 1fr 1fr; } .example, .example:nth-child(n+4) { grid-column: auto; } }
+@media (max-width: 820px) { .examples { grid-template-columns: 1fr; } }
