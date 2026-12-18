@@ -311,3 +311,7 @@ html:not(.js) .panel + .panel { margin-top: 12px; }
 .mono small { font: 600 22px var(--head); letter-spacing: -.02em; position: relative; z-index: 1; }
 .mono small b { color: var(--lime); }
 @media (max-width: 1024px) { .mono { max-width: 320px; aspect-ratio: 1; } }
+
+.facts { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; }
+.facts li { display: flex; gap: 10px; align-items: baseline; font-weight: 500; }
+.facts li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--petrol); flex: none; transform: translateY(-1px); }
