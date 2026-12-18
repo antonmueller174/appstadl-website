@@ -62,7 +62,7 @@ Arbeiten zwei Agenten am selben Issue, hat jeder seinen eigenen Branch und PR. A
 
 ### Commits und Pull Requests
 
-Titel immer mit Issue-Nummer vorne, danach was die Änderung tut:
+Jeder PR-Titel und jede Commit-Nachricht beginnt mit der Vorgangskennung (Issue-Nummer), danach folgt eine kurze Beschreibung, was die Änderung tut (höchstens etwa 60 Zeichen):
 
 ```
 #7 Kontaktformular ergänzen
