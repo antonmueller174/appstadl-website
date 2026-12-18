@@ -357,3 +357,11 @@ html:not(.js) .panel + .panel { margin-top: 12px; }
 .tiles span.on i { background: var(--lime); }
 @media (max-width: 1024px) { .examples { grid-template-columns: 1fr 1fr; } .example, .example:nth-child(n+4) { grid-column: auto; } }
 @media (max-width: 820px) { .examples { grid-template-columns: 1fr; } }
+
+/* Preise: 4 Karten mit Wartung */
+.prices { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.price { padding: 28px 24px; }
+.price.soft { background: var(--petrol-soft); }
+@media (max-width: 1024px) { .prices { grid-template-columns: 1fr 1fr; max-width: none; } }
+@media (max-width: 640px) { .prices { grid-template-columns: 1fr; } }
+.price-note { margin-top: 24px; }
