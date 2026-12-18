@@ -1,20 +1,21 @@
 ---
-name: Änderung oder neuer Inhalt
-about: Etwas an der Website ändern, ergänzen oder korrigieren
-title: ""
-labels: ""
+name: Ticket (Epic, Task oder Sub-Task)
+about: Neues Ticket nach der Nomenklatur in AGENTS.md
+title: "WEB-E..-T..-A · "
+labels: "projekt::WEB"
 ---
 
-Epic: #
+Ebene: Epic / Task / Sub-Task
+Elternteil: #
 
-## Worum geht es
+## Ziel und Nutzen
 
-<!-- Was soll sich ändern und warum? -->
+## Umfang
 
-## Wo
+## Abnahmekriterien
 
-<!-- Seite oder Abschnitt, z. B. Startseite, Preise, Impressum -->
+- [ ]
 
-## Offene Fragen an Anton
+## Arbeitsschritte (nur Sub-Task)
 
--
+- [ ] A1

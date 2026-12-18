@@ -1,17 +1,17 @@
-<!-- Titel: "#<Issue-Nummer> Was die Änderung tut", z. B. "#7 Kontaktformular ergänzen" -->
+<!-- Titel: "<Sub-Task-Schlüssel> · Kurzbeschreibung", z. B. "WEB-E01-T01-A · AGENTS.md und Vorlagen anlegen" -->
 
 Closes #
-Epic: #
+Task: WEB-E..-T..  ·  Epic: WEB-E..
 
 ## Was ändert sich
 
 -
 
-## Erstellt von
+## Umsetzer
 
-<!-- Anton / Claude / Codex / … -->
+<!-- Claude / ChatGPT-Codex / Eigentümer -->
 
-## Geprüft
+## Selbst geprüft
 
 - [ ] Links und Anker funktionieren
 - [ ] Handy-Ansicht (390 px) angesehen
@@ -19,6 +19,6 @@ Epic: #
 - [ ] Anrede „Sie“, keine privaten Daten, nichts erfunden
 - [ ] Eintrag in `CHANGELOG.md`
 
-## Prüfung durch
+## Gegenprüfung
 
-<!-- Anton oder ein anderer Agent als der Ersteller; Ergebnis als Kommentar -->
+<!-- Anderer Anbieter als der Umsetzer. Ergebnis als Kommentar mit vollständigem Commit-SHA. Merge nur durch den Eigentümer. -->
