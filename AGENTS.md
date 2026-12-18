@@ -1,6 +1,6 @@
 # Regeln für die Arbeit an appstadl.de
 
-Diese Regeln gelten für jede KI, die in diesem Repository arbeitet (Claude, ChatGPT/Codex, Meta AI und alle weiteren), und genauso für Menschen.
+Diese Regeln gelten für jede KI, die in diesem Repository arbeitet (Claude, ChatGPT/Codex und alle weiteren), und genauso für Menschen.
 Wer hier etwas ändert, liest diese Datei zuerst.
 
 ## Grundregeln
@@ -11,6 +11,20 @@ Wer hier etwas ändert, liest diese Datei zuerst.
 4. **Keine Zugangsdaten.** Keine Passwörter, Tokens oder Schlüssel ins Repo, in Issues oder in PRs.
 5. **Nichts erfinden.** Keine Referenzen, Kundenstimmen, Zahlen oder Auszeichnungen, die Anton nicht bestätigt hat. Offene Angaben sichtbar als Platzhalter markieren: `<mark class="annahme">…</mark>`.
 6. **Keine Tracker, keine externen Dienste.** Keine Analyse-Skripte, keine eingebundenen Schriften oder Bibliotheken von fremden Servern. Die Seite läuft ohne Build-Schritt.
+
+## Rollen
+
+Die Rollen sind so angelegt, dass jeder Schritt über eine Issue- oder PR-Nummer in GitHub nachvollziehbar ist. Bei einer kleinen Website kann ein Agent mehrere Rollen haben, außer der Prüfung seiner eigenen Arbeit.
+
+| Rolle | Wer | Darf | Darf nicht |
+|---|---|---|---|
+| **Auftraggeber** | Anton | entscheiden, freigeben, mergen, Tags setzen, Pages und DNS einstellen | – |
+| **Meta-Orchestrator** | eine KI, von Anton bestimmt | Epics und Issues anlegen und zuordnen, Labels setzen, Fortschritt und Regelverstöße als Kommentar im Epic melden | Code oder Inhalte ändern, freigeben, mergen |
+| **Operativer Orchestrator** | eine KI, von Anton bestimmt | ein Issue einem Fachagenten zuweisen (Label `agent:…`), auf Branch- und PR-Form achten | selbst freigeben oder mergen |
+| **Fachagent** | Claude, Codex, … | ein Issue in eigenem Branch umsetzen, PR öffnen | fremde Branches ändern, mergen |
+| **Prüfung (QA/UX)** | Anton oder ein anderer Agent als der Ersteller | PR gegen die Checkliste prüfen, Ergebnis als PR-Kommentar, Label `qa-bestanden` | eigene PRs prüfen, mergen |
+
+Der Meta-Orchestrator liest nur aus GitHub (Issues, PRs, Labels, Kommentare). Er gibt nichts frei und merged nichts. Regeländerungen, die er vorschlägt, setzt ein Fachagent per PR um.
 
 ## Sprache und Ton
 
@@ -40,6 +54,23 @@ Jede Änderung beginnt als Issue. Die Issue-Nummer zieht sich durch Branch, Comm
 
 Labels: `inhalt`, `design`, `technik`, `rechtliches`, `livegang` (nötig vor v1.0), `wartet-auf-anton` (braucht eine Entscheidung oder Angabe von Anton).
 
+### Epics
+
+Größere Vorhaben sind Epics: ein Issue mit Label `epic`, die einzelnen Issues hängen als Sub-Issues darunter. Jedes Issue gehört zu genau einem Epic.
+
+Aktuelle Epics: #4 Repo-Organisation und Zusammenarbeit der KIs, #5 Website v1.0 Livegang, #6 Inhalte und Ausbau nach v1.0.
+
+### Status und Zuständigkeit
+
+| Label | Bedeutung |
+|---|---|
+| `status:bereit` | beschrieben, kann begonnen werden |
+| `status:in-arbeit` | ein Fachagent arbeitet daran |
+| `status:in-pruefung` | PR offen, wartet auf Prüfung |
+| `wartet-auf-anton` | braucht eine Entscheidung oder Angabe von Anton |
+| `agent:claude`, `agent:codex` | zuständiger Fachagent |
+| `qa-bestanden` | Prüfung durch jemand anderen als den Ersteller bestanden |
+
 ### Branches
 
 ```
@@ -51,9 +82,8 @@ Labels: `inhalt`, `design`, `technik`, `rechtliches`, `livegang` (nötig vor v1.
 | Anton | `anton/` |
 | Claude | `claude/` |
 | ChatGPT / Codex | `codex/` |
-| Meta AI | `meta/` |
 
-Weitere Agenten bekommen ein eigenes Präfix, das zuerst hier eingetragen wird.
+Weitere Fachagenten bekommen ein eigenes Präfix, das zuerst hier eingetragen wird. Die Orchestrator-Rollen ändern keinen Code und brauchen keinen Branch.
 
 Kleinbuchstaben, Bindestriche, keine Umlaute (ä → ae, ö → oe, ü → ue, ß → ss).
 Beispiele: `claude/7-kontaktformular`, `codex/7-kontaktformular`.
@@ -69,7 +99,7 @@ Jeder PR-Titel und jede Commit-Nachricht beginnt mit der Vorgangskennung (Issue-
 ```
 
 - Ein PR pro Issue. In die PR-Beschreibung `Closes #7` schreiben, dann schließt GitHub das Issue beim Merge.
-- Im PR angeben, welcher Agent ihn erstellt hat, was geändert wurde und wie es geprüft wurde.
+- Im PR angeben: Epic, welcher Agent ihn erstellt hat, was geändert wurde und wie es geprüft wurde.
 - Noch nicht fertig? Als Entwurf (Draft) öffnen.
 
 ### Versionen
@@ -84,8 +114,10 @@ Jeder PR trägt seine Änderung in `CHANGELOG.md` unter „Unveröffentlicht“ 
 
 ## Ablauf
 
-1. Issue anlegen oder ein bestehendes nehmen.
-2. Branch nach obigem Schema von `main` anlegen.
-3. Ändern und prüfen: Links und Anker, Kontrast, Handy-Ansicht, keine privaten Daten.
-4. PR öffnen, Titel `#<nr> …`, Beschreibung nach Vorlage.
-5. Anton prüft und merged. Danach wird der Branch gelöscht.
+1. Issue anlegen oder ein bestehendes nehmen und einem Epic zuordnen (Meta-Orchestrator oder Anton).
+2. Fachagent zuweisen: Label `agent:…`, `status:in-arbeit`.
+3. Branch nach obigem Schema von `main` anlegen.
+4. Ändern und selbst prüfen: Links und Anker, Kontrast, Handy-Ansicht, keine privaten Daten.
+5. PR öffnen, Titel `#<nr> …`, Beschreibung nach Vorlage, Label `status:in-pruefung`.
+6. Prüfung durch Anton oder einen anderen Agenten, Ergebnis als PR-Kommentar.
+7. Anton merged. Danach wird der Branch gelöscht.

@@ -1,6 +1,7 @@
 <!-- Titel: "#<Issue-Nummer> Was die Änderung tut", z. B. "#7 Kontaktformular ergänzen" -->
 
 Closes #
+Epic: #
 
 ## Was ändert sich
 
@@ -8,7 +9,7 @@ Closes #
 
 ## Erstellt von
 
-<!-- Anton / Claude / Codex / Meta AI / … -->
+<!-- Anton / Claude / Codex / … -->
 
 ## Geprüft
 
@@ -17,3 +18,7 @@ Closes #
 - [ ] Kontrast eingehalten (mindestens 4,5 : 1)
 - [ ] Anrede „Sie“, keine privaten Daten, nichts erfunden
 - [ ] Eintrag in `CHANGELOG.md`
+
+## Prüfung durch
+
+<!-- Anton oder ein anderer Agent als der Ersteller; Ergebnis als Kommentar -->
