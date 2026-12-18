@@ -1,6 +1,6 @@
 # AGENTS.md – appstadl-website
 
-**Status: ENTWURF.** Projektkürzel `WEB` ist ein Vorschlag und gilt erst nach Bestätigung durch den Eigentümer.
+**Status: ENTWURF** bis zum Merge. Projektkürzel `WEB` ENTSCHIEDEN am 18.12.2026.
 
 Dieses Repository ist das führende Repository der Firmenwebsite appstadl.de. Es soll vom Leitstand des Eigentümers gesteuert werden. Die gemeinsamen Regeln des Leitstands gelten auch hier. Diese Datei enthält nur die **projektspezifischen Regeln**. Sie darf die gemeinsamen Regeln verschärfen, nie lockern. Bei Widerspruch gilt die strengere Regel.
 
@@ -10,10 +10,10 @@ Die Regeln gelten für jede KI (Claude, ChatGPT/Codex und alle weiteren) und fü
 
 | Angabe | Wert | Status |
 |---|---|---|
-| Kürzel | `WEB` | Vorschlag, offen |
+| Kürzel | `WEB` | ENTSCHIEDEN 18.12.2026 |
 | Name | appstadl-website – Firmenwebsite appstadl.de | ENTSCHIEDEN 18.12.2026 |
 | Führendes Repository | `antonmueller174/appstadl-website` | ENTSCHIEDEN 18.12.2026 |
-| Ticketlabel | `projekt::WEB` | Vorschlag, offen |
+| Ticketlabel | `projekt::WEB` | ENTSCHIEDEN 18.12.2026 |
 | Sandbox | offen | offen |
 | Eintrag in der Projektliste des Leitstands, Rang | offen (nur der Eigentümer trägt ein) | offen |
 | Test | keine CI; Prüfung im Browser auf PC und Handy (390 px) | BESTAND |
@@ -73,9 +73,12 @@ Es gilt die Ticket-Nomenklatur des Leitstands.
 - **PR-Titel und Commit-Nachrichten beginnen mit dem Sub-Task-Schlüssel**, danach ` · ` und eine Kurzbeschreibung: `WEB-E01-T01-A · AGENTS.md und Vorlagen anlegen`. In die PR-Beschreibung `Closes #<Issue-Nummer des Sub-Tasks>`.
 - Ein Agent darf Schlüssel vorschlagen. Angelegt wird ein Ticket erst nach Bestätigung durch den Eigentümer.
 - Sub-Tasks werden nach belegtem Merge geschlossen. Tasks und Epics nimmt der Eigentümer ab.
+- Aktuelle Epics: #4 `WEB-E01` Repo-Organisation, #5 `WEB-E02` Livegang v1.0, #6 `WEB-E03` Ausbau nach v1.0.
 - Themen-Labels zusätzlich: `inhalt`, `design`, `technik`, `rechtliches`, `livegang` (nötig vor v1.0), `wartet-auf-anton`.
 
 ### Branches
+
+Bestand: `erste-fassung` (PR #1) und `claude/2-arbeitsweise` (PR #3) entstanden vor dieser Regel und behalten ihren Namen.
 
 Solange der Leitstand die Branches nicht selbst vergibt: `<anbieter>/<sub-task-schlüssel in klein>-<kurzbeschreibung>`, zum Beispiel `claude/web-e01-t01-a-agents-md` oder `codex/web-e03-t02-a-kontaktformular`. Kleinbuchstaben, Bindestriche, keine Umlaute.
 
