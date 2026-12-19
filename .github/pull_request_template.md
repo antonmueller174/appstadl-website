@@ -1,7 +1,7 @@
 <!-- Titel: "<Sub-Task-Schlüssel> · Kurzbeschreibung", z. B. "WEB-E01-T01-A · AGENTS.md und Vorlagen anlegen" -->
 
 Closes #
-Task: WEB-E..-T..  ·  Epic: WEB-E..
+Pfad: Epic #… › Task #… › Sub-Task #…
 
 ## Was ändert sich
 
@@ -21,4 +21,4 @@ Task: WEB-E..-T..  ·  Epic: WEB-E..
 
 ## Gegenprüfung
 
-<!-- Anderer Anbieter als der Umsetzer. Ergebnis als Kommentar mit vollständigem Commit-SHA. Merge nur durch den Eigentümer. -->
+<!-- Anderer Anbieter als der Umsetzer (bei PRs des Eigentümers: wer bestimmt ist). Ergebnis als Kommentar mit vollständigem Commit-SHA. Merge nur durch den Eigentümer. Keine Links auf KI-Sitzungen. -->
