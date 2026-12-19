@@ -1,6 +1,6 @@
 # appstadl – Firmenwebseite
 
-Statische Webseite für **appstadl** (appstadl.de). Reines HTML und CSS, kein Build-Schritt, kein JavaScript, keine externen Schriften oder Tracker.
+Statische Webseite für **appstadl** (appstadl.de). HTML und CSS mit einem kleinen Skript, auch ohne JavaScript nutzbar. Kein Build-Schritt, keine externen Schriften oder Tracker.
 
 Gehostet über **GitHub Pages** (Branch `main`, Ordner `/`). Ein Umzug auf normalen Webspace (z. B. STRATO) geht ohne Umbau: alle Dateien per SFTP in das Web-Verzeichnis kopieren. Die Dateien `CNAME` und `.nojekyll` sind GitHub-spezifisch und werden dort einfach ignoriert.
 
@@ -9,8 +9,8 @@ Gehostet über **GitHub Pages** (Branch `main`, Ordner `/`). Ein Umzug auf norma
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Startseite mit Software-Vorschau, interaktiver Vorher/Nachher-Darstellung, Leistungen, Beispielen, Ablauf, Über mich |
-| `leistungen.html` | Vier Leistungsbereiche (Anker `#software`, `#automatisierung`, `#ki`, `#systeme`) |
-| `beispiele.html` | Anwendungsbeispiele (Anker `#auftraege`, `#material`, `#einsatz`) |
+| `leistungen.html` | Fünf Leistungsbereiche (Anker `#software`, `#automatisierung`, `#ki`, `#systeme`, `#betreuung`) und Preise & Ablauf (`#preise`) |
+| `beispiele.html` | Anwendungsbeispiele (Anker `#auftraege`, `#material`, `#einsatz`, `#werkstatt`, `#makler`) |
 | `ueber-mich.html` | Person und Arbeitsweise (ohne Foto, mit Monogramm) |
 | `kontakt.html` | Kontaktdaten (kein Formular) |
 | `impressum.html`, `datenschutz.html` | Rechtstexte (noch mit Checklisten, keine Rechtsberatung) |
