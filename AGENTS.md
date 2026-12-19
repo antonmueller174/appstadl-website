@@ -105,17 +105,35 @@ Die Nomenklatur folgt der des Leitstands.
 
 Jedes **offene** Ticket hat genau ein Status-Label. Geschlossene Tickets haben keins.
 
-| Label | Bedeutung | Gesetzt von |
-|---|---|---|
-| `status::offen` | beschrieben, noch nicht begonnen | Ticketpflege beim Anlegen |
-| `status::in-arbeit` | wird umgesetzt | Umsetzer, wenn er nach der Freigabe beginnt |
-| `status::in-pruefung` | PR offen, wartet auf Gegenprüfung | Umsetzer beim Öffnen des PR |
-| `status::wartet-auf-anton` | braucht eine Entscheidung, Angabe, Abnahme oder einen Merge des Eigentümers | wer die Frage stellt oder die Freigabe meldet |
+| Label | Bedeutung |
+|---|---|
+| `status::offen` | beschrieben, noch nicht begonnen |
+| `status::in-arbeit` | wird umgesetzt oder nachgebessert |
+| `status::in-pruefung` | PR offen, der aktuelle Commit wartet auf Gegenprüfung |
+| `status::wartet-auf-anton` | braucht eine Entscheidung, Angabe, Abnahme oder einen Merge des Eigentümers |
 
-- Beim Wechsel wird das alte Status-Label entfernt und das neue gesetzt, im selben Schritt.
-- Nach einer FREIGABE steht der Sub-Task auf `status::wartet-auf-anton` (Merge). Nach einer ABLEHNUNG wieder auf `status::in-arbeit`.
-- Ein Task oder Epic steht auf `status::in-arbeit`, solange mindestens eines seiner Kinder begonnen und nicht abgeschlossen ist, auf `status::wartet-auf-anton`, wenn nur noch die Abnahme fehlt.
-- Wird ein Ticket geschlossen, entfällt sein Status-Label.
+**Sub-Tasks und Tasks ohne Sub-Tasks.** Den Wechsel führt aus, wer das Ereignis auslöst. Er entfernt das alte Status-Label und setzt das neue im selben Schritt.
+
+| Ereignis | neuer Status | führt aus |
+|---|---|---|
+| Ticket angelegt | `status::offen` | Ticketpflege |
+| Umsetzung nach Freigabe des Eigentümers begonnen | `status::in-arbeit` | Umsetzer |
+| PR geöffnet oder neuer Commit auf einem offenen PR (eine Freigabe für einen älteren Commit verfällt damit) | `status::in-pruefung` | Umsetzer |
+| FREIGABE für den aktuellen Commit | `status::wartet-auf-anton` (Merge) | Prüfer |
+| FREIGABE MIT AUFLAGEN | `status::in-arbeit`; nach Erfüllung neuer Commit, also `status::in-pruefung` | Prüfer, danach Umsetzer |
+| erste ABLEHNUNG | `status::in-arbeit` | Prüfer |
+| ABLEHNUNG nach einer Nachbesserung | `status::wartet-auf-anton` (Eigentümer entscheidet) | Prüfer |
+| Eigentümer erlaubt eine weitere Nachbesserung | `status::in-arbeit` | Umsetzer |
+| Frage an den Eigentümer | `status::wartet-auf-anton` | wer fragt |
+| Antwort des Eigentümers liegt vor | zurück auf den Status vor der Frage | wer gefragt hat |
+| Ticket geschlossen, auch automatisch über `Closes #…` | Status-Label entfernen | Ticketpflege |
+
+**Tasks mit Sub-Tasks und Epics.** Ihr Status ergibt sich aus den Kindern. Die Ticketpflege setzt ihn nach jedem Statuswechsel eines Kindes neu. Es gilt die erste zutreffende Regel:
+
+1. Eine offene Frage an den Eigentümer am Ticket selbst, oder alle Kinder sind geschlossen (Abnahme fällig): `status::wartet-auf-anton`.
+2. Alle offenen Kinder stehen auf `status::wartet-auf-anton`: `status::wartet-auf-anton`.
+3. Mindestens ein Kind ist geschlossen oder steht auf `status::in-arbeit`, `status::in-pruefung` oder `status::wartet-auf-anton`: `status::in-arbeit`.
+4. Sonst: `status::offen`.
 
 ### Branches
 
