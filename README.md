@@ -2,7 +2,7 @@
 
 Statische Webseite für **appstadl** (appstadl.de). HTML und CSS mit einem kleinen Skript, auch ohne JavaScript nutzbar. Kein Build-Schritt, keine externen Schriften oder Tracker.
 
-Gehostet über **GitHub Pages** (Branch `main`, Ordner `/`). Ein Umzug auf normalen Webspace (z. B. STRATO) geht ohne Umbau: alle Dateien per SFTP in das Web-Verzeichnis kopieren. Die Dateien `CNAME` und `.nojekyll` sind GitHub-spezifisch und werden dort einfach ignoriert.
+Ausgeliefert als **Cloudflare Worker** mit statischen Dateien (`wrangler.jsonc`). Jeder Merge in `main` wird nach der Einrichtung automatisch veröffentlicht; für andere Branches erstellt Cloudflare Vorschauen. Welche Dateien nicht veröffentlicht werden (Doku, Werkzeuge, Repository-Dateien), steht in `.assetsignore`. Einrichtung: `docs/Cloudflare-STRATO.md`.
 
 ## Aufbau
 
@@ -18,8 +18,8 @@ Gehostet über **GitHub Pages** (Branch `main`, Ordner `/`). Ein Umzug auf norma
 | `assets/css/style.css` | Gestaltung nach Corporate Design |
 | `assets/js/main.js` | Reiter der Vorher/Nachher-Darstellung und dezente Einblendungen; Seite funktioniert auch ohne |
 | `assets/fonts/` | Space Grotesk und Inter, selbst gehostet (SIL Open Font License) |
-| `CNAME` | Custom Domain für GitHub Pages |
-| `docs/DNS-Strato.md` | Anleitung DNS-Umstellung bei STRATO |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare-Konfiguration und Liste der nicht veröffentlichten Dateien |
+| `docs/Cloudflare-STRATO.md` | Anleitung: Cloudflare einrichten, DNS von STRATO umziehen, E-Mail erhalten |
 
 ## Corporate Design
 
@@ -29,7 +29,7 @@ Kopf- und Fußzeile stehen in jeder HTML-Datei. Bei Änderungen an Navigation od
 
 ## Lokal ansehen
 
-`index.html` im Browser öffnen genügt. Oder: `python3 -m http.server` im Ordner starten und `http://localhost:8000` aufrufen.
+`index.html` im Browser öffnen genügt. Oder: `python3 -m http.server` im Ordner starten und `http://localhost:8000` aufrufen. Wie bei Cloudflare (Fehlerseite, Adressen ohne `.html`): `npx wrangler dev`.
 
 ## Platzhalter
 
@@ -43,5 +43,5 @@ Alle Annahmen sind als `<mark class="annahme">` gelb markiert. Suchen mit: `grep
 - [ ] Entwurfs-Banner (`draft-banner`) in allen Seiten entfernt
 - [ ] `<meta name="robots" content="noindex, nofollow">` in allen Seiten entfernt
 - [ ] `robots.txt` und `sitemap.xml` ergänzen
-- [ ] DNS umgestellt und „Enforce HTTPS“ aktiv (siehe `docs/DNS-Strato.md`)
+- [ ] Cloudflare eingerichtet, DNS umgestellt, HTTPS aktiv, E-Mail getestet (siehe `docs/Cloudflare-STRATO.md`)
 - [ ] Mobil und am Desktop durchgeklickt

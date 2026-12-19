@@ -1,0 +1,16 @@
+# Nicht veröffentlichen: Repository-Verwaltung, Doku, Werkzeuge, Konfiguration
+.git
+.github
+.gitignore
+.assetsignore
+.nojekyll
+__pycache__
+node_modules
+.wrangler
+docs
+tools
+AGENTS.md
+CLAUDE.md
+CHANGELOG.md
+README.md
+wrangler.jsonc
