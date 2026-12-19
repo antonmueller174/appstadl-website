@@ -1,0 +1,12 @@
+# Änderungen
+
+Versionen werden als Git-Tags gesetzt (siehe [AGENTS.md](AGENTS.md)).
+
+## Unveröffentlicht
+
+- Erste Fassung der Website im neuen Design
+- WEB-E01-T01-A · Regeln und Nomenklatur nach dem Leitstand (AGENTS.md, Vorlagen)
+
+## v1.0 – Livegang
+
+Noch nicht erschienen.
