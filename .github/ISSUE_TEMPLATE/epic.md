@@ -2,7 +2,7 @@
 name: "1 Epic"
 about: "Neues Ticket der Ebene Epic (Ticketpflege, nach Bestätigung durch den Eigentümer)"
 title: "WEB-E.. · "
-labels: ["projekt::WEB", "typ::epic"]
+labels: ["projekt::WEB", "typ::epic", "status::offen"]
 ---
 
 **Pfad:** **Epic #… WEB-E.. · …**

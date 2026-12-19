@@ -2,7 +2,7 @@
 name: "2 Task"
 about: "Neues Ticket der Ebene Task (Ticketpflege, nach Bestätigung durch den Eigentümer)"
 title: "WEB-E..-T.. · "
-labels: ["projekt::WEB", "typ::task"]
+labels: ["projekt::WEB", "typ::task", "status::offen"]
 ---
 
 **Pfad:** Epic #… WEB-E.. · … › **Task #… WEB-E..-T.. · …**

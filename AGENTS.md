@@ -99,7 +99,23 @@ Die Nomenklatur folgt der des Leitstands.
   3. Nur bei Task und Sub-Task: im Elternteil als Sub-Issue verknüpfen. Ein Epic hat keinen Elternteil.
   4. `tools/pfadzeilen.py --schreiben` ausführen. Das füllt die Pfadzeile mit der eigenen Nummer.
 - Aktuelle Epics: #4 `WEB-E01` Repo-Organisation, #5 `WEB-E02` Livegang v1.0, #6 `WEB-E03` Ausbau nach v1.0.
-- Themen-Labels zusätzlich: `inhalt`, `design`, `technik`, `rechtliches`, `livegang` (nötig vor v1.0), `wartet-auf-anton`.
+- Themen-Labels zusätzlich: `inhalt`, `design`, `technik`, `rechtliches`, `livegang` (nötig vor v1.0).
+
+### Status
+
+Jedes **offene** Ticket hat genau ein Status-Label. Geschlossene Tickets haben keins.
+
+| Label | Bedeutung | Gesetzt von |
+|---|---|---|
+| `status::offen` | beschrieben, noch nicht begonnen | Ticketpflege beim Anlegen |
+| `status::in-arbeit` | wird umgesetzt | Umsetzer, wenn er nach der Freigabe beginnt |
+| `status::in-pruefung` | PR offen, wartet auf Gegenprüfung | Umsetzer beim Öffnen des PR |
+| `status::wartet-auf-anton` | braucht eine Entscheidung, Angabe, Abnahme oder einen Merge des Eigentümers | wer die Frage stellt oder die Freigabe meldet |
+
+- Beim Wechsel wird das alte Status-Label entfernt und das neue gesetzt, im selben Schritt.
+- Nach einer FREIGABE steht der Sub-Task auf `status::wartet-auf-anton` (Merge). Nach einer ABLEHNUNG wieder auf `status::in-arbeit`.
+- Ein Task oder Epic steht auf `status::in-arbeit`, solange mindestens eines seiner Kinder begonnen und nicht abgeschlossen ist, auf `status::wartet-auf-anton`, wenn nur noch die Abnahme fehlt.
+- Wird ein Ticket geschlossen, entfällt sein Status-Label.
 
 ### Branches
 

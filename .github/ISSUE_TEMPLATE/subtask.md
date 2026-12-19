@@ -2,7 +2,7 @@
 name: "3 Sub-Task"
 about: "Neues Ticket der Ebene Sub-Task (Ticketpflege, nach Bestätigung durch den Eigentümer)"
 title: "WEB-E..-T..-A · "
-labels: ["projekt::WEB", "typ::subtask"]
+labels: ["projekt::WEB", "typ::subtask", "status::offen"]
 ---
 
 **Pfad:** Epic #… WEB-E.. · … › Task #… WEB-E..-T.. · … › **Sub-Task #… WEB-E..-T..-A · …**
