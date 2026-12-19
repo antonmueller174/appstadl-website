@@ -19,8 +19,9 @@ OWNER_REPO = "antonmueller174/appstadl-website"
 R = f"repos/{OWNER_REPO}"
 REPO_URL = f"https://api.github.com/{R}"
 PROJEKT = "projekt::WEB"
-KEY = {"epic": re.compile(r"^(WEB-E\d{2}) · "), "task": re.compile(r"^(WEB-E\d{2}-T\d{2}) · "),
-       "subtask": re.compile(r"^(WEB-E\d{2}-T\d{2}-[A-Z]) · ")}
+NN = r"(?:0[1-9]|[1-9]\d)"  # 01-99, 00 ist ungültig
+KEY = {"epic": re.compile(rf"^(WEB-E{NN}) · "), "task": re.compile(rf"^(WEB-E{NN}-T{NN}) · "),
+       "subtask": re.compile(rf"^(WEB-E{NN}-T{NN}-[A-Z]) · ")}
 KIND = {"epic": "Epic", "task": "Task", "subtask": "Sub-Task"}
 CHILD = {"epic": "task", "task": "subtask", "subtask": None}
 
@@ -33,7 +34,14 @@ def get(path):
     return json.loads(api(path))
 
 
+WRITTEN = []
+
+
 def fail(msg):
+    if WRITTEN:
+        done = ", ".join(f"#{n}" for n in WRITTEN)
+        sys.exit(f"ABBRUCH nach teilweisem Schreiben: {msg}\nBereits aktualisiert: {done}. "
+                 "Ursache klären und das Skript erneut ausführen.")
     sys.exit(f"ABBRUCH, nichts geschrieben: {msg}")
 
 
@@ -58,13 +66,17 @@ def check(issue, level, parent_key):
     return key
 
 
-def walk(issue, level, parent_key, trail, out):
+def walk(issue, level, parent_key, trail, out, keys, anc=()):
     key = check(issue, level, parent_key)
+    if key in keys:
+        fail(f"Schlüssel {key} doppelt: #{keys[key]} und #{issue['number']}")
+    keys[key] = issue["number"]
     seg = f"{KIND[level]} #{issue['number']} {issue['title']}"
-    out.append((issue, " › ".join(trail + [f"**{seg}**"])))
+    out.append((issue, " › ".join(trail + [f"**{seg}**"]), anc))
     if CHILD[level]:
         for child in get(f"{R}/issues/{issue['number']}/sub_issues?per_page=100"):
-            walk(child, CHILD[level], key, trail + [seg], out)
+            walk(child, CHILD[level], key, trail + [seg], out, keys,
+                 anc + ((issue["number"], issue["title"]),))
     elif get(f"{R}/issues/{issue['number']}/sub_issues?per_page=100"):
         fail(f"#{issue['number']} ist ein Sub-Task und hat selbst Sub-Issues")
 
@@ -81,19 +93,26 @@ def new_body(body, path):
 def main():
     write = "--schreiben" in sys.argv
     epics = get(f"{R}/issues?labels={PROJEKT},typ::epic&state=all&per_page=100")
-    plan = []
+    plan, keys = [], {}
     for e in sorted(epics, key=lambda i: i["number"]):
-        walk(e, "epic", None, [], plan)
-    changes = [(i, new_body(i["body"], p)) for i, p in plan if new_body(i["body"], p) != (i["body"] or "")]
+        walk(e, "epic", None, [], plan, keys)
+    changes = [(i, new_body(i["body"], p), anc) for i, p, anc in plan
+               if new_body(i["body"], p) != (i["body"] or "")]
     print(f"{len(plan)} Tickets geprüft, {len(changes)} zu ändern.")
-    for i, b in changes:
+    for i, b, anc in changes:
         print(f"#{i['number']}: {b.splitlines()[0]}")
         if not write:
             continue
+        # Direkt vor dem Schreiben: Ticket und alle Vorfahren neu lesen und vergleichen
         now = get(f"{R}/issues/{i['number']}")
-        if (now["body"] or "") != (i["body"] or ""):
-            fail(f"#{i['number']} wurde zwischenzeitlich geändert")
+        if (now["body"] or "") != (i["body"] or "") or now["title"] != i["title"] \
+                or {l["name"] for l in now["labels"]} != {l["name"] for l in i["labels"]}:
+            fail(f"#{i['number']} wurde zwischenzeitlich geändert (Beschreibung, Titel oder Labels)")
+        for n, title in anc:
+            if get(f"{R}/issues/{n}")["title"] != title:
+                fail(f"Titel von #{n} (Vorfahr von #{i['number']}) wurde zwischenzeitlich geändert")
         api("-X", "PATCH", f"{R}/issues/{i['number']}", "-F", "body=@-", inp=b)
+        WRITTEN.append(i["number"])
     if changes and not write:
         print("Nur angezeigt. Zum Schreiben: --schreiben")
 

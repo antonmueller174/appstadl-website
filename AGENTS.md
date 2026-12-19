@@ -86,7 +86,7 @@ Die Nomenklatur folgt der des Leitstands.
 - **Pfadzeile (Pflicht):** Die Beschreibung jedes Tickets beginnt mit einer Zeile, die den Pfad im Klartext zeigt, das eigene Ticket fett:
   `**Pfad:** Epic #5 WEB-E02 · Website v1.0 Livegang › Task #16 WEB-E02-T01 · Erste Fassung der Website im neuen Design › **Sub-Task #17 WEB-E02-T01-A · Seiten, Design und Inhalte umsetzen**`
   Bei einem Epic steht nur das Epic, bei einem Task Epic und Task. Nach jedem Anlegen oder Umbenennen führt die Ticketpflege `tools/pfadzeilen.py` aus.
-- Nummerierung je Elternteil: Epics E01–E99, Tasks T01–T99, Sub-Tasks mit Buchstaben. Der Schlüssel enthält alle Eltern.
+- Nummerierung je Elternteil: Epics E01–E99, Tasks T01–T99 (00 ist ungültig), Sub-Tasks mit Buchstaben. Der Schlüssel enthält alle Eltern und ist im Projekt eindeutig.
 - Vergebene Schlüssel bleiben vergeben, Lücken sind zulässig, keine Umnummerierung.
 - **Elternwechsel:** Ein Ticket wird nicht umgehängt. Gehört es woanders hin, wird es geschlossen (Grund: „verschoben nach …“) und unter dem neuen Elternteil als neues Ticket mit neuem Schlüssel angelegt. Im neuen Ticket steht „vormals WEB-…“. Der alte Schlüssel bleibt dauerhaft vergeben.
 - Die GitHub-Issue-Nummer ist vom Schlüssel unabhängig. Maßgeblich ist die Sub-Issue-Verknüpfung.
@@ -96,7 +96,7 @@ Die Nomenklatur folgt der des Leitstands.
 - **Neues Ticket anlegen** (Ticketpflege), mit der Vorlage der jeweiligen Ebene:
   1. Nächsten freien Schlüssel unter dem Elternteil bestimmen und vom Eigentümer bestätigen lassen.
   2. Ticket anlegen. Titel, `projekt::WEB` und Typ-Label kommen aus der Vorlage.
-  3. Im Elternteil als Sub-Issue verknüpfen.
+  3. Nur bei Task und Sub-Task: im Elternteil als Sub-Issue verknüpfen. Ein Epic hat keinen Elternteil.
   4. `tools/pfadzeilen.py --schreiben` ausführen. Das füllt die Pfadzeile mit der eigenen Nummer.
 - Aktuelle Epics: #4 `WEB-E01` Repo-Organisation, #5 `WEB-E02` Livegang v1.0, #6 `WEB-E03` Ausbau nach v1.0.
 - Themen-Labels zusätzlich: `inhalt`, `design`, `technik`, `rechtliches`, `livegang` (nötig vor v1.0), `wartet-auf-anton`.
