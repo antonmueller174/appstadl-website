@@ -20,6 +20,7 @@ Gehostet über **GitHub Pages** (Branch `main`, Ordner `/`). Ein Umzug auf norma
 | `assets/fonts/` | Space Grotesk und Inter, selbst gehostet (SIL Open Font License) |
 | `CNAME` | Custom Domain für GitHub Pages |
 | `docs/DNS-Strato.md` | Anleitung DNS-Umstellung bei STRATO |
+| `docs/anfrage-assistent.md` | Konzept Anfrage-Assistent (Schritte, Optionen, Preis-Option) |
 
 ## Corporate Design
 
