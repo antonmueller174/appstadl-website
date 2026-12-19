@@ -22,7 +22,7 @@ Die Regeln gelten für jede KI (Claude, ChatGPT/Codex und alle weiteren) und fü
 
 1. Jeder PR wird von einem **anderen Anbieter** als dem Umsetzer gegengeprüft: bei Claude prüft ChatGPT/Codex, bei ChatGPT/Codex prüft Claude. Das Ergebnis (FREIGABE, FREIGABE MIT AUFLAGEN oder ABLEHNUNG) steht als PR-Kommentar und nennt den vollständigen Commit-SHA. Es verfällt, sobald sich der Stand ändert.
 2. **In diesem Projekt merged ausschließlich der Eigentümer**, auch nach FREIGABE. Das ist strenger als der Regelfall des Leitstands und gilt, bis der Eigentümer es ausdrücklich ändert.
-3. Nur der Eigentümer stellt das Repository öffentlich oder privat, schaltet GitHub Pages ein, ändert DNS-Einträge bei STRATO und setzt Versions-Tags.
+3. Nur der Eigentümer stellt das Repository öffentlich oder privat, richtet Cloudflare ein (Worker, Domains, Secrets), ändert Nameserver und DNS-Einträge bei STRATO oder Cloudflare und setzt Versions-Tags.
 
 ## 3. Zuständigkeiten
 
