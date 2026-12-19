@@ -29,7 +29,7 @@ Die Regeln gelten für jede KI (Claude, ChatGPT/Codex und alle weiteren) und fü
 | Aufgabe | Zuständig | Bedingung |
 |---|---|---|
 | Ticket vorschlagen (Schlüssel, Titel, Inhalt) | jeder Agent | – |
-| Ticket anlegen, Labels und Sub-Issue-Verknüpfung setzen, `tools/pfadzeilen.py` ausführen (**Ticketpflege**) | der Leitstand; bis er das übernimmt, der Agent, den der Eigentümer dafür benennt | erst nach Bestätigung des Tickets durch den Eigentümer; nie zwei gleichzeitig; ändert keinen Inhalt der Website |
+| Ticket anlegen, Labels und Sub-Issue-Verknüpfung setzen, `tools/pfadzeilen.py` ausführen (**Ticketpflege**) | der Leitstand; bis er das übernimmt, der Agent, den der Eigentümer dafür benennt | erst nach Bestätigung des Tickets durch den Eigentümer; nie zwei gleichzeitig; ändert keinen Inhalt der Website. Status-Labels setzen bei Sub-Tasks Umsetzer, Prüfer und Fragesteller selbst, siehe Abschnitt Status. |
 | Sub-Task zur Umsetzung freigeben (Reservierung) | Eigentümer | Kommentar im Sub-Task, z. B. „Freigabe zur Umsetzung: Claude“. Danach beginnt kein anderer Anbieter daran. |
 | Sub-Task umsetzen | der freigegebene Anbieter | eigener Branch, PR |
 | Gegenprüfung eines Agenten-PRs | der jeweils andere Anbieter (Claude ↔ ChatGPT/Codex) | – |
@@ -112,7 +112,7 @@ Jedes **offene** Ticket hat genau ein Status-Label. Geschlossene Tickets haben k
 | `status::in-pruefung` | PR offen, der aktuelle Commit wartet auf Gegenprüfung |
 | `status::wartet-auf-anton` | braucht eine Entscheidung, Angabe, Abnahme oder einen Merge des Eigentümers |
 
-**Sub-Tasks und Tasks ohne Sub-Tasks.** Den Wechsel führt aus, wer das Ereignis auslöst. Er entfernt das alte Status-Label und setzt das neue im selben Schritt.
+**Sub-Tasks und Tasks ohne Sub-Tasks.** Den Wechsel führt aus, wer das Ereignis auslöst. Er entfernt das alte Status-Label und setzt das neue im selben Schritt. Umsetzung, PR und Gegenprüfung gibt es nur bei Sub-Tasks, der einzigen Arbeitsebene für Agenten. Ein Task ohne Sub-Tasks wechselt nur über Anlegen, Frage, Antwort und Schließen.
 
 | Ereignis | neuer Status | führt aus |
 |---|---|---|
@@ -120,15 +120,14 @@ Jedes **offene** Ticket hat genau ein Status-Label. Geschlossene Tickets haben k
 | Umsetzung nach Freigabe des Eigentümers begonnen | `status::in-arbeit` | Umsetzer |
 | PR geöffnet oder neuer Commit auf einem offenen PR (eine Freigabe für einen älteren Commit verfällt damit) | `status::in-pruefung` | Umsetzer |
 | FREIGABE für den aktuellen Commit | `status::wartet-auf-anton` (Merge) | Prüfer |
-| FREIGABE MIT AUFLAGEN | `status::in-arbeit`; nach Erfüllung neuer Commit, also `status::in-pruefung` | Prüfer, danach Umsetzer |
-| erste ABLEHNUNG | `status::in-arbeit` | Prüfer |
-| ABLEHNUNG nach einer Nachbesserung | `status::wartet-auf-anton` (Eigentümer entscheidet) | Prüfer |
-| Eigentümer erlaubt eine weitere Nachbesserung | `status::in-arbeit` | Umsetzer |
+| FREIGABE MIT AUFLAGEN oder ABLEHNUNG, **solange noch keine Nachbesserung erfolgt ist** | `status::in-arbeit` (die eine erlaubte Nachbesserung) | Prüfer |
+| FREIGABE MIT AUFLAGEN oder ABLEHNUNG, **nachdem bereits eine Nachbesserung erfolgt ist** | `status::wartet-auf-anton` (Eigentümer entscheidet, kein Agent beginnt von sich aus eine weitere Runde) | Prüfer |
+| Eigentümer erlaubt eine weitere Nachbesserung | `status::in-arbeit` (diese gilt dann als erfolgte Nachbesserung) | Umsetzer |
 | Frage an den Eigentümer | `status::wartet-auf-anton` | wer fragt |
 | Antwort des Eigentümers liegt vor | zurück auf den Status vor der Frage | wer gefragt hat |
 | Ticket geschlossen, auch automatisch über `Closes #…` | Status-Label entfernen | Ticketpflege |
 
-**Tasks mit Sub-Tasks und Epics.** Ihr Status ergibt sich aus den Kindern. Die Ticketpflege setzt ihn nach jedem Statuswechsel eines Kindes neu. Es gilt die erste zutreffende Regel:
+**Tasks mit Sub-Tasks und Epics.** Ihr Status ergibt sich aus den Kindern. Die Ticketpflege setzt ihn neu nach jedem Statuswechsel eines Kindes, nach einer Frage an den Eigentümer am Ticket selbst und nach deren Beantwortung. Es gilt die erste zutreffende Regel:
 
 1. Eine offene Frage an den Eigentümer am Ticket selbst, oder alle Kinder sind geschlossen (Abnahme fällig): `status::wartet-auf-anton`.
 2. Alle offenen Kinder stehen auf `status::wartet-auf-anton`: `status::wartet-auf-anton`.
