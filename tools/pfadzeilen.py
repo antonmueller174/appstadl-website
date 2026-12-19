@@ -26,15 +26,22 @@ KIND = {"epic": "Epic", "task": "Task", "subtask": "Sub-Task"}
 CHILD = {"epic": "task", "task": "subtask", "subtask": None}
 
 
+WRITTEN = []
+
+
 def api(*a, inp=None):
-    return subprocess.run(["gh", "api", *a], capture_output=True, text=True, input=inp, check=True).stdout
+    try:
+        return subprocess.run(["gh", "api", *a], capture_output=True, text=True, input=inp, check=True).stdout
+    except (subprocess.CalledProcessError, OSError) as e:
+        detail = (getattr(e, "stderr", "") or str(e)).strip()
+        if "PATCH" in a:
+            fail(f"GitHub-Fehler beim Schreiben von {a[-3]}: {detail}. Ob diese Änderung angekommen ist, "
+                 "ist unklar: das Ticket in GitHub ansehen.")
+        fail(f"GitHub-Fehler bei {a[-1] if a else '?'}: {detail}")
 
 
 def get(path):
     return json.loads(api(path))
-
-
-WRITTEN = []
 
 
 def fail(msg):
@@ -90,12 +97,17 @@ def new_body(body, path):
     return f"**Pfad:** {path}\n\n" + "\n".join(lines)
 
 
-def main():
-    write = "--schreiben" in sys.argv
+def build_plan():
     epics = get(f"{R}/issues?labels={PROJEKT},typ::epic&state=all&per_page=100")
     plan, keys = [], {}
     for e in sorted(epics, key=lambda i: i["number"]):
         walk(e, "epic", None, [], plan, keys)
+    return plan
+
+
+def main():
+    write = "--schreiben" in sys.argv
+    plan = build_plan()
     changes = [(i, new_body(i["body"], p), anc) for i, p, anc in plan
                if new_body(i["body"], p) != (i["body"] or "")]
     print(f"{len(plan)} Tickets geprüft, {len(changes)} zu ändern.")
@@ -103,14 +115,17 @@ def main():
         print(f"#{i['number']}: {b.splitlines()[0]}")
         if not write:
             continue
-        # Direkt vor dem Schreiben: Ticket und alle Vorfahren neu lesen und vergleichen
-        now = get(f"{R}/issues/{i['number']}")
-        if (now["body"] or "") != (i["body"] or "") or now["title"] != i["title"] \
-                or {l["name"] for l in now["labels"]} != {l["name"] for l in i["labels"]}:
-            fail(f"#{i['number']} wurde zwischenzeitlich geändert (Beschreibung, Titel oder Labels)")
-        for n, title in anc:
-            if get(f"{R}/issues/{n}")["title"] != title:
-                fail(f"Titel von #{n} (Vorfahr von #{i['number']}) wurde zwischenzeitlich geändert")
+        # Direkt vor dem Schreiben: den ganzen Baum neu lesen und prüfen (Verknüpfungen bis zur
+        # Wurzel, Labels, Schlüssel). Weicht für dieses Ticket irgendetwas von der Planung ab, kein PATCH.
+        fresh = {x["number"]: (x, path) for x, path, _ in build_plan()}
+        now = fresh.get(i["number"])
+        if now is None:
+            fail(f"#{i['number']} hängt nicht mehr im Ticketbaum")
+        x, path = now
+        if new_body(x["body"], path) != b or (x["body"] or "") != (i["body"] or "") \
+                or x["title"] != i["title"] \
+                or {l["name"] for l in x["labels"]} != {l["name"] for l in i["labels"]}:
+            fail(f"#{i['number']} oder einer seiner Vorfahren wurde zwischenzeitlich geändert")
         api("-X", "PATCH", f"{R}/issues/{i['number']}", "-F", "body=@-", inp=b)
         WRITTEN.append(i["number"])
     if changes and not write:
