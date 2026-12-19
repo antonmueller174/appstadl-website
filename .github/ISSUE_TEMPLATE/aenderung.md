@@ -5,6 +5,8 @@ title: "WEB-E..-T..-A · "
 labels: "projekt::WEB"
 ---
 
+**Pfad:** Epic #… WEB-E.. · … › Task #… WEB-E..-T.. · … › **Sub-Task #… WEB-E..-T..-A · …**
+
 Ebene: Epic / Task / Sub-Task
 Elternteil: #
 

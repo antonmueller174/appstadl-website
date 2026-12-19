@@ -52,6 +52,7 @@ An einem Ticket wird nie parallel gearbeitet. Ein Sub-Task hat höchstens einen 
 ## 7. Aufbau
 
 - Die HTML-Dateien im Hauptordner sind die Quelle. Es gibt keinen Generator.
+- `tools/pfadzeilen.py` setzt die Pfadzeilen aller Tickets neu.
 - Kopf- und Fußbereich stehen in jeder HTML-Datei. Eine Änderung daran in **allen** Dateien machen.
 - Gestaltung in `assets/css/style.css`, Skript in `assets/js/main.js`.
 
@@ -67,6 +68,9 @@ Es gilt die Ticket-Nomenklatur des Leitstands.
 | Arbeitsschritte | `A1`, `A2` | Checkliste im Sub-Task, kein eigenes Ticket |
 
 - Titel: Schlüssel, ` · `, Name ohne Ebenenwort. Dazu das Label `projekt::WEB`.
+- **Pfadzeile (Pflicht):** Die Beschreibung jedes Tickets beginnt mit einer Zeile, die den Pfad im Klartext zeigt, das eigene Ticket fett:
+  `**Pfad:** Epic #5 WEB-E02 · Website v1.0 Livegang › Task #16 WEB-E02-T01 · Erste Fassung der Website im neuen Design › **Sub-Task #17 WEB-E02-T01-A · Seiten, Design und Inhalte umsetzen**`
+  Bei einem Epic steht nur das Epic, bei einem Task Epic und Task. Ändert sich ein Titel oder der Elternteil, wird die Pfadzeile aller betroffenen Tickets mitgeändert.
 - Nummerierung je Elternteil: Epics E01–E99, Tasks T01–T99, Sub-Tasks mit Buchstaben. Der Schlüssel enthält alle Eltern.
 - Vergebene Schlüssel bleiben vergeben, Lücken sind zulässig, keine Umnummerierung.
 - Die GitHub-Issue-Nummer ist vom Schlüssel unabhängig. Maßgeblich ist die Sub-Issue-Verknüpfung.
